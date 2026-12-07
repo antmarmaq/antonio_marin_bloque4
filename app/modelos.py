@@ -1,3 +1,5 @@
+from uuid import uuid4
+
 from pydantic import BaseModel
 
 
@@ -14,7 +16,7 @@ class Item:
     """Los items que tendremos en la base de datos"""
 
     def __init__(
-        self, id: int, name: str, description: str, category: str, price: float
+        self, id: str, name: str, description: str, category: str, price: float
     ):
         self.id = id
         self.name = name

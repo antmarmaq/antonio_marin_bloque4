@@ -1,5 +1,5 @@
 import sqlite3
-import uuid
+from uuid import uuid4
 
 NAME_DB = "catalogo_api.db"
 
@@ -30,7 +30,7 @@ def initialize_db():
         conn.execute(
             "INSERT INTO items (id, name, description, category, price) VALUES (?, ?, ?, ?, ?)",
             (
-                str(uuid.uuid4()),
+                str(uuid4()),
                 name,
                 description,
                 category,
