@@ -1,4 +1,5 @@
 import sqlite3
+import uuid
 
 NAME_DB = "catalogo_api.db"
 
@@ -15,12 +16,27 @@ def initialize_db():
     conn = get_connexion()
     conn.execute("""
         CREATE TABLE IF NOT EXISTS items (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id INTEGER PRIMARY KEY,
             name TEXT NOT NULL,
             description TEXT NOT NULL,
             category TEXT NOT NULL,
             price REAL NOT NULL
         )
     """)
+
+    def insert_item(name, description, category, price):
+        """Inserta un item en la base de datos"""
+        conn = get_connexion()
+        conn.execute(
+            "INSERT INTO items (id, name, description, category, price) VALUES (?, ?, ?, ?, ?)",
+            (
+                str(uuid.uuid4()),
+                name,
+                description,
+                category,
+                price,
+            ),  # nos crea un nuevo uuid que insertamos directamente cuando se crea un nuevo item
+        )
+
     conn.commit()
     conn.close()
