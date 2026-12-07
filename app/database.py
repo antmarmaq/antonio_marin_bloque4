@@ -1,26 +1,26 @@
 import sqlite3
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 
-app = FastAPI(title="Mi Biblioteca API")
+NAME_DB = "catalogo_api.db"
 
-def obtener_conexion():
-    conexion = sqlite3.connect("biblioteca_api.db")
-    conexion.row_factory = sqlite3.Row 
+
+def get_connexion():
+    """Abre la conexión con la base de datos devolviendo las filas en forma de diccionario"""
+    conexion = sqlite3.connect(NAME_DB)
+    conexion.row_factory = sqlite3.Row
     return conexion
 
-def inicializar_bd():
-    conn = obtener_conexion()
+
+def initialize_db():
+    """Crea la tabla de items si no existe"""
+    conn = get_connexion()
     conn.execute("""
-        CREATE TABLE IF NOT EXISTS libros (
+        CREATE TABLE IF NOT EXISTS items (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            titulo TEXT NOT NULL,
-            autor TEXT NOT NULL,
-            anio INTEGER
+            name TEXT NOT NULL,
+            description TEXT NOT NULL,
+            category TEXT NOT NULL,
+            price REAL NOT NULL
         )
     """)
     conn.commit()
     conn.close()
-
-# Esta línea asegura que la tabla exista justo al arrancar el servidor
-inicializar_bd()
