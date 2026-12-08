@@ -3,7 +3,7 @@ import sqlite3
 NAME_DB = "catalogo_api.db"
 
 
-def get_connexion():
+def get_connection():
     """Abre la conexión con la base de datos devolviendo las filas en forma de diccionario"""
     connexion = sqlite3.connect(NAME_DB)
     connexion.row_factory = sqlite3.Row
@@ -12,7 +12,7 @@ def get_connexion():
 
 def initialize_db():
     """Crea la tabla de items si no existe"""
-    conn = get_connexion()
+    conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS items (

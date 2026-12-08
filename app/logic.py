@@ -1,14 +1,14 @@
 import sqlite3
 from uuid import uuid4
 
-from app.database import get_connexion
+from app.database import get_connection
 from app.logger import logger
 
 
 def insert_item(name, description, category, price):
     """Inserta un item en la base de datos"""
     new_id = str(uuid4())  # Crea el uuid para el item
-    conn = get_connexion()
+    conn = get_connection()
     try:
         cursor = conn.cursor()
         cursor.execute(
@@ -36,7 +36,7 @@ def insert_item(name, description, category, price):
 
 def get_all_items():
     """Devuelve todos los items de la tabla de items en la base de datos"""
-    conn = get_connexion()
+    conn = get_connection()
     try:
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM items")
@@ -54,7 +54,7 @@ def get_all_items():
 
 def get_item_by_id(item_id):
     """Toma un id y devuelve el item correspondiente de la base de datos"""
-    conn = get_connexion()
+    conn = get_connection()
     try:
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,))
@@ -70,7 +70,7 @@ def get_item_by_id(item_id):
 
 def update_item_price(item_id, new_price):
     """Edita el precio de un item tomando su id y el nuevo precio"""
-    conn = get_connexion()
+    conn = get_connection()
     try:
         cursor = conn.cursor()
         cursor.execute("UPDATE items SET price = ? WHERE id = ?", (new_price, item_id))
@@ -89,7 +89,7 @@ def update_item_price(item_id, new_price):
 
 def delete_item(item_id):
     """Borra el item con el id introducido permanentemente de la base de datos"""
-    conn = get_connexion()
+    conn = get_connection()
     try:
         cursor = conn.cursor()
         cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
