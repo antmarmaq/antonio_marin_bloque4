@@ -5,4 +5,4 @@ API que controla un catalogo de tienda con objetos clasificados en categorías a
 
 ## Instalación y deployment:
 pip install -r requirements.txt
-\n uvicorn main:app --reload
+uvicorn main:app --reload
