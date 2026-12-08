@@ -1,6 +1,8 @@
 import sqlite3
 from uuid import uuid4
 
+from .logger import logger
+
 NAME_DB = "catalogo_api.db"
 
 
@@ -45,6 +47,11 @@ def insert_item(name, description, category, price):
         )
 
         conn.commit()
+
+    except sqlite3.Error as e:
+        logger.error(f"Error al insertar item: {e}")
+        raise
+
     finally:
         conn.close()
     return {"message": "Item creado exitosamente"}
@@ -57,6 +64,11 @@ def get_all_items():
         cursor = conn.cursor()
         cursor.execute("SELECT * FROM items")
         results = cursor.fetchall()
+
+    except sqlite3.Error as e:
+        logger.error(f"Error al obtener items: {e}")
+        raise
+
     finally:
         conn.close()
 
@@ -64,13 +76,20 @@ def get_all_items():
 
 
 def get_item_by_id(item_id):
+    """Toma un id y devuelve el item correspondiente de la base de datos"""
     try:
         """Devuelve un item de la tabla de items en la base de datos según su id"""
         conn = get_connexion()
         cursor = conn.cursor()
         row = cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+
+    except sqlite3.Error as e:
+        logger.error(f"Error al obtener item por id: {e}")
+        raise
+
     finally:
         conn.close()
+
     return row
 
 
@@ -82,6 +101,11 @@ def update_item_price(item_id, new_price):
         cursor.execute("SELECT 1 FROM items WHERE id = ?", (item_id,))
         cursor.execute("UPDATE items SET price = ? WHERE id = ?", (new_price, item_id))
         conn.commit()
+
+    except sqlite3.Error as e:
+        logger.error(f"Error al actualizar precio del item: {e}")
+        raise
+
     finally:
         conn.close()
 
@@ -96,6 +120,11 @@ def delete_item(item_id):
         cursor = conn.cursor()
         cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
         conn.commit()
+
+    except sqlite3.Error as e:
+        logger.error(f"Error al eliminar item: {e}")
+        raise
+
     finally:
         conn.close()
 
