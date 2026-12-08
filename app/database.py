@@ -1,8 +1,6 @@
 import sqlite3
 from uuid import uuid4
 
-from fastapi import HTTPException, Request
-
 NAME_DB = "catalogo_api.db"
 
 
@@ -16,7 +14,8 @@ def get_connexion():
 def initialize_db():
     """Crea la tabla de items si no existe"""
     conn = get_connexion()
-    conn.execute("""
+    cursor = conn.cursor()
+    cursor.execute("""
         CREATE TABLE IF NOT EXISTS items (
             id TEXT PRIMARY KEY,
             name TEXT NOT NULL,
@@ -33,15 +32,16 @@ def insert_item(name, description, category, price):
     """Inserta un item en la base de datos"""
     try:
         conn = get_connexion()
-        conn.execute(
+        cursor = conn.cursor()
+        cursor.execute(
             "INSERT INTO items (id, name, description, category, price) VALUES (?, ?, ?, ?, ?)",
             (
-                str(uuid4()),
+                str(uuid4()),  # Crea el uuid para el item
                 name,
                 description,
                 category,
                 price,
-            ),  # nos crea un nuevo uuid que insertamos directamente cuando se crea un nuevo item
+            ),
         )
 
         conn.commit()
@@ -52,11 +52,11 @@ def insert_item(name, description, category, price):
 
 def get_all_items():
     """Devuelve todos los items de la tabla de items en la base de datos"""
-    conn = get_connexion()
     try:
-        with conn.cursor() as c:
-            c.execute("SELECT * FROM items")
-            results = c.fetchall()
+        conn = get_connexion()
+        cursor = conn.cursor()
+        cursor.execute("SELECT * FROM items")
+        results = cursor.fetchall()
     finally:
         conn.close()
 
@@ -64,27 +64,23 @@ def get_all_items():
 
 
 def get_item_by_id(item_id):
-    """Devuelve un item de la tabla de items en la base de datos según su id"""
-    conn = get_connexion()
-    cursor = conn.cursor()
-    row = cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
-    conn.close()
+    try:
+        """Devuelve un item de la tabla de items en la base de datos según su id"""
+        conn = get_connexion()
+        cursor = conn.cursor()
+        row = cursor.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+    finally:
+        conn.close()
     return row
 
 
 def update_item_price(item_id, new_price):
     """Edita el precio de un item tomando su id y el nuevo precio"""
-    conn = get_connexion()
     try:
-        with conn.cursor() as c:
-            c.execute("SELECT 1 FROM items WHERE id = ?", (item_id,))
-            if c.fetchone() is None:
-                conn.close()
-                raise HTTPException(
-                    status_code=404, detail="El item solicitado no existe."
-                )
-
-            c.execute("UPDATE items SET price = ? WHERE id = ?", (new_price, item_id))
+        conn = get_connexion()
+        cursor = conn.cursor()
+        cursor.execute("SELECT 1 FROM items WHERE id = ?", (item_id,))
+        cursor.execute("UPDATE items SET price = ? WHERE id = ?", (new_price, item_id))
         conn.commit()
     finally:
         conn.close()
@@ -96,16 +92,9 @@ def delete_item(item_id):
     """Borra el item con el id introducido permanentemente de la base de datos"""
     conn = get_connexion()
     try:
-        with conn.cursor() as cursor:
-            cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
-
-            # Inspeccionamos si la orden afectó a alguna fila en el mundo real
-            if cursor.rowcount == 0:
-                conn.close()
-                raise HTTPException(
-                    status_code=404, detail="Operación fallida. El libro no existe."
-                )
-
+        conn = get_connexion()
+        cursor = conn.cursor()
+        cursor.execute("DELETE FROM items WHERE id = ?", (item_id,))
         conn.commit()
     finally:
         conn.close()

@@ -1,5 +1,3 @@
-from uuid import uuid4
-
 from fastapi import APIRouter
 
 from app.database import *
@@ -10,8 +8,7 @@ router = APIRouter(prefix="/items", tags=["Items"])
 
 @router.post("/")
 async def create_item(item: ItemEntrada):
-    new_id = str(uuid4())
-    return insert_item(new_id, item.name, item.description, item.category, item.price)
+    return insert_item(item.name, item.description, item.category, item.price)
 
 
 @router.get("/")
