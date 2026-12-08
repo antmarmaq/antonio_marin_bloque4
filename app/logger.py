@@ -24,8 +24,8 @@ cfg = {
             "encoding": "utf-8",
         },
     },
-    "loggers": {"alquiler": {"handlers": ["consola", "fichero"], "level": "DEBUG"}},
+    "loggers": {"catalogo": {"handlers": ["consola", "fichero"], "level": "DEBUG"}},
 }
 
 dictConfig(cfg)
-logger = logging.getLogger("alquiler")
+logger = logging.getLogger("catalogo")

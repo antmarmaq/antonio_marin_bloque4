@@ -16,4 +16,5 @@ app.include_router(items_router)
 
 @app.get("/")
 async def root():
+    """Comprueba que la API está funcionando correctamente"""
     return {"message": "Api en funcionamiento."}

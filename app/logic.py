@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 
 from app import database
-from app.modelos import *
+from app.modelos import Item, ItemEntrada, ItemUpdate
 
 router = APIRouter(prefix="/items", tags=["Items"])
 
@@ -25,6 +25,7 @@ def listar_items():
 
 @router.get("/{item_id}")
 def get_item_from_id(item_id: str):
+    """Toma un id y devuelve el item correspondiente de la base de datos"""
     item = database.get_item_by_id(item_id)
     # Lanzamos un error HTTP 404 si no se encuentra el item
     if item is None:
