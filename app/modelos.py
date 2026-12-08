@@ -11,6 +11,8 @@ class ItemEntrada(BaseModel):
     category: str
     price: float
 
+class ItemUpdate(BaseModel):
+    price: float
 
 class Item:
     """Los items que tendremos en la base de datos"""
