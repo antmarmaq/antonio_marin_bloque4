@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
 from app.database import initialize_db
-from app.logic import router as items_router
+from app.rutas import router
 
 initialize_db()
 
@@ -11,10 +11,11 @@ app = FastAPI(
     version="1.0.0",
 )
 
-app.include_router(items_router)
-
 
 @app.get("/")
 async def root():
     """Comprueba que la API está funcionando correctamente"""
     return {"message": "Api en funcionamiento."}
+
+
+app.include_router(router)
