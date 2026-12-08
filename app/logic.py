@@ -9,8 +9,10 @@ router = APIRouter(prefix="/items", tags=["Items"])
 @router.post("/")
 async def create_item(item: ItemEntrada):
     """Toma un item y lo inserta en la base de datos"""
-    id = insert_item(item.name, item.description, item.category, item.price)
-    return Item(id, item.name, item.description, item.category, item.price).to_dict()
+    new_id = insert_item(item.name, item.description, item.category, item.price)
+    return Item(
+        new_id, item.name, item.description, item.category, item.price
+    ).to_dict()
 
 
 @router.get("/")
