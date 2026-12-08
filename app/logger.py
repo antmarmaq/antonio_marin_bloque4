@@ -1,6 +1,8 @@
 import logging
 from logging.config import dictConfig
 
+"""Aquí se configura el logger para que escriba en consola y en fichero con distintos niveles"""
+
 cfg = {
     "version": 1,
     "formatters": {

@@ -6,7 +6,7 @@ from app.modelos import *
 router = APIRouter(prefix="/items", tags=["Items"])
 
 
-@router.post("/")
+@router.post("", status_code=201)
 async def create_item(item: ItemEntrada):
     """Toma un item y lo inserta en la base de datos"""
     new_id = database.insert_item(
@@ -17,7 +17,7 @@ async def create_item(item: ItemEntrada):
     ).to_dict()
 
 
-@router.get("/")
+@router.get("")
 def listar_items():
     """Devuelve todos los items de la tabla de items en la base de datos"""
     return [Item.from_row(item).to_dict() for item in database.get_all_items()]

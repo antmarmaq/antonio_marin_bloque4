@@ -2,7 +2,7 @@ from pydantic import BaseModel
 
 
 class ItemEntrada(BaseModel):
-    """Datos que se necesitan para crear o modificar un item"""
+    """Datos que se necesitan para crear un item"""
 
     name: str
     description: str
