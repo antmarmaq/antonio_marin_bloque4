@@ -9,8 +9,12 @@ class ItemEntrada(BaseModel):
     category: str
     price: float
 
+
 class ItemUpdate(BaseModel):
+    """Datos necesarios para actualizar el precio de un item"""
+
     price: float
+
 
 class Item:
     """Los items que tendremos en la base de datos"""
@@ -26,13 +30,13 @@ class Item:
 
     @classmethod
     def from_row(cls, row):
-        """Funcion para pasar de fila de la base de datos a objeto"""
+        """Funcion para pasar de fila de diccionario a objeto"""
         return cls(
             row["id"], row["name"], row["description"], row["category"], row["price"]
         )
 
     def to_dict(self):
-        """Función para pasar de objeto a fila de la base de datos"""
+        """Función para pasar de objeto a diccionario"""
         return {
             "id": self.id,
             "name": self.name,
